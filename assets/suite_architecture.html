@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Figure 1. Khmer-Game-AI-Suite: Four &lt;1ms ONNX models for offline Khmer indie games</title>
+<style>
+  @page { margin: 0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 22px 26px 16px 26px;
+    width: 1600px;
+    height: 820px;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Noto Sans Khmer", "Khmer Sangam MN", sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .header { text-align: center; margin-bottom: 12px; }
+  .header h1 { margin: 0; font-size: 25px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
+  .header p { margin: 4px 0 0 0; font-size: 13.5px; font-style: italic; color: #475569; }
+  .grid { display: grid; grid-template-columns: 1.05fr 1.05fr 0.95fr; gap: 16px; flex: 1; min-height: 0; }
+  .panel { border-radius: 14px; padding: 15px 16px 14px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+  .panel.blue { background: #f0f6ff; border: 1.5px solid #93c5fd; }
+  .panel.purple { background: #f6f3ff; border: 1.5px solid #c4b5fd; }
+  .panel.green { background: #f0fdf4; border: 1.5px solid #86efac; }
+  .panel-head { text-align: center; margin-bottom: 10px; }
+  .panel-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+  .panel.blue .panel-head h2 { color: #1d4ed8; }
+  .panel.purple .panel-head h2 { color: #6d28d9; }
+  .panel.green .panel-head h2 { color: #15803d; }
+  .panel-head p { margin: 2px 0 0 0; font-size: 11.5px; font-style: italic; color: #64748b; }
+  .box { background: #ffffff; border: 1.2px solid #cbd5e1; border-radius: 9px; padding: 9px 11px; text-align: center; font-size: 12px; line-height: 1.38; }
+  .box.left { text-align: left; }
+  .box.blue-fill { background: #bfdbfe; border-color: #60a5fa; color: #1e3a8a; }
+  .box.purple-fill { background: #ddd6fe; border-color: #a78bfa; color: #4c1d95; }
+  .box.green-fill { background: #bbf7d0; border-color: #4ade80; color: #14532d; }
+  .box.dashed { border-style: dashed; border-color: #94a3b8; }
+  .box-title { font-weight: 800; font-size: 12.5px; color: #0f172a; }
+  .box.blue-fill .box-title { color: #1e3a8a; }
+  .box.purple-fill .box-title { color: #4c1d95; }
+  .box.green-fill .box-title { color: #14532d; }
+  .box-sub { font-size: 11px; font-style: italic; color: #475569; margin-top: 2px; }
+  .arrow { text-align: center; font-size: 13px; line-height: 1; color: #64748b; margin: 4px 0; }
+  .model-card { background: #ffffff; border: 1.2px solid #cbd5e1; border-radius: 9px; padding: 9px 11px; margin-bottom: 8px; }
+  .model-card:last-child { margin-bottom: 0; }
+  .mc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+  .mc-name { font-weight: 800; font-size: 13px; color: #0f172a; }
+  .tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+  .tag.blue { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+  .mc-desc { font-size: 11px; color: #475569; line-height: 1.35; }
+  .mc-kh { font-size: 11px; font-weight: 600; color: #1d4ed8; margin-top: 3px; }
+  .plat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .plat-card { background: #ffffff; border: 1.2px solid #cbd5e1; border-radius: 9px; padding: 9px 10px; text-align: left; }
+  .plat-card h4 { margin: 0 0 3px 0; font-size: 12px; font-weight: 800; color: #0f172a; }
+  .plat-card p { margin: 0; font-size: 10.5px; font-style: italic; color: #475569; line-height: 1.35; }
+  .footer { margin-top: 12px; padding-top: 8px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: #475569; }
+  .legend-items { display: flex; align-items: center; gap: 14px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .swatch { width: 13px; height: 11px; border-radius: 3px; display: inline-block; border: 1px solid #94a3b8; }
+  .sig { font-weight: 700; color: #0f172a; font-size: 12.5px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>Figure 1. Khmer-Game-AI-Suite: Four &lt;1ms ONNX models for offline Khmer indie games</h1>
+    <p>1.18 MB total across 4 specialized neural networks — plugging directly into Sota-ASR, Citta-NPC-Khmer, and Katha-Lite-TTS</p>
+  </div>
+
+  <div class="grid">
+    <!-- PANEL A: The 4 ONNX Models -->
+    <section class="panel blue">
+      <div>
+        <div class="panel-head">
+          <h2>(a) Four specialized ONNX models</h2>
+          <p>tiny, deterministic, &lt;0.05 ms each on CPU — zero cloud cost</p>
+        </div>
+
+        <div class="model-card">
+          <div class="mc-head">
+            <span class="mc-name">1. Agna-Command-Khmer (អាជ្ញា)</span>
+            <span class="tag">217 KB · 0.03 ms</span>
+          </div>
+          <div class="mc-desc">Multi-scale Char-CNN classifying 16 real-time combat &amp; gameplay commands (100% test acc).</div>
+          <div class="mc-kh">«វាយ boss ភ្លាម!» → ATTACK · «បាញ់ភ្លើងពិសិដ្ឋ» → CAST_FIRE</div>
+        </div>
+
+        <div class="model-card">
+          <div class="mc-head">
+            <span class="mc-name">2. Mukha-LipSync-Khmer (មុខ)</span>
+            <span class="tag">221 KB · 0.03 ms</span>
+          </div>
+          <div class="mc-desc">Temporal ConvNet mapping 40-mel audio windows → 15 Khmer visemes + 5 ARKit mouth blendshapes.</div>
+          <div class="mc-kh">អា (AA) · អី (I) · អូ (O) · ប/ម (P_B_M) → jawOpen, funnel, smile</div>
+        </div>
+
+        <div class="model-card">
+          <div class="mc-head">
+            <span class="mc-name">3. Smriti-Memory-Khmer (ស្មារតី)</span>
+            <span class="tag">569 KB · 0.05 ms</span>
+          </div>
+          <div class="mc-desc">Contrastive Char-CNN producing 128-d L2 vectors for offline NPC memory &amp; riddle RAG (100% R@1).</div>
+          <div class="mc-kh">«យក្សក្រហមខ្លាចអ្វី?» → «យក្សក្រហមខ្លាចភ្លើងពិសិដ្ឋ»</div>
+        </div>
+
+        <div class="model-card">
+          <div class="mc-head">
+            <span class="mc-name">4. Yantra-Rune-Khmer (យ័ន្ត)</span>
+            <span class="tag">179 KB · 0.02 ms</span>
+          </div>
+          <div class="mc-desc">1D Stroke ConvNet recognizing 12 hand-drawn Khmer magic runes + stroke quality bonus (100% acc).</div>
+          <div class="mc-kh">ក Fire · ខ Wind · ស Shield · ម Heal · ន Naga · យ Lightning</div>
+        </div>
+      </div>
+
+      <div class="box blue-fill">
+        <div class="box-title">Total Suite Footprint: 1.18 MB · Total Latency: 0.13 ms</div>
+        <div class="box-sub">Standard ONNX Opset 17 · Apache-2.0 · Runs on any Android / iOS CPU</div>
+      </div>
+    </section>
+
+    <!-- PANEL B: Live Frame-by-Frame Game Loop -->
+    <section class="panel purple">
+      <div>
+        <div class="panel-head">
+          <h2>(b) Inside your Khmer game loop</h2>
+          <p>fast reflexes (&lt;1 ms) + smart NPC dialogue + expressive Khmer voice</p>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Player Input: Voice (Sota-ASR) · Chat · Touch Rune Stroke</div>
+          <div class="box-sub">spoken Khmer, code-mixing, or hand-drawn Khmer magic rune</div>
+        </div>
+
+        <div class="arrow">↓</div>
+        <div class="box purple-fill">
+          <div class="box-title">Fast Reflex Layer (&lt;0.1 ms ONNX)</div>
+          <div class="box-sub">Agna-Command → combat action · Yantra-Rune → cast spell + quality crit</div>
+        </div>
+
+        <div class="arrow">↓</div>
+        <div class="box">
+          <div class="box-title">Memory Recall (Smriti-Memory, 0.05 ms)</div>
+          <div class="box-sub">top-k relevant Khmer player history &amp; lore injected into NPC prompt</div>
+        </div>
+
+        <div class="arrow">↓</div>
+        <div class="box purple-fill">
+          <div class="box-title">NPC Brain (Citta-NPC-Khmer GGUF / MLX)</div>
+          <div class="box-sub">outputs strict JSON: {reply, emotion, action, target}</div>
+        </div>
+
+        <div class="arrow">↓</div>
+        <div class="box green-fill">
+          <div class="box-title">Voice + Lip-Sync Output</div>
+          <div class="box-sub">Katha-Lite-TTS speaks Khmer → Mukha-LipSync drives 2D/3D NPC mouth</div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Why split Reflex vs. Brain?</div>
+        <div class="box-sub">Combat commands &amp; rune casting happen in <strong>0.03 ms</strong> (never blocking 60 FPS), while rich RPG quests &amp; dialogue run cleanly in <strong>Citta-NPC-Khmer</strong>.</div>
+      </div>
+    </section>
+
+    <!-- PANEL C: Everywhere Offline -->
+    <section class="panel green">
+      <div>
+        <div class="panel-head">
+          <h2>(c) Everywhere, offline</h2>
+          <p>one ONNX runtime works across every indie game engine</p>
+        </div>
+
+        <div class="box">
+          <div class="box-title">PyTorch Training → Verified ONNX Runtime Export</div>
+        </div>
+
+        <div class="arrow">↓</div>
+        <div class="plat-grid">
+          <div class="plat-card">
+            <h4>Unity (Android / iOS)</h4>
+            <p>Unity Sentis / ONNX Runtime C# — drop all 4 .onnx files directly into StreamingAssets</p>
+          </div>
+          <div class="plat-card">
+            <h4>Godot 4 / Unreal</h4>
+            <p>ONNX Runtime C++ / GDExtension — zero Python, 60 FPS real-time NPC animation &amp; spells</p>
+          </div>
+          <div class="plat-card">
+            <h4>Flutter / Mobile Web</h4>
+            <p>onnxruntime_flutter or ONNX Runtime Web — runs offline in mobile apps &amp; browsers</p>
+          </div>
+          <div class="plat-card">
+            <h4>4-in-1 Live Showcase</h4>
+            <p>interactive local demo (localhost:8766): command test, memory search, rune draw pad &amp; talking face</p>
+          </div>
+        </div>
+
+        <div class="arrow">↓</div>
+        <div class="box blue-fill">
+          <div class="box-title">Open Source on GitHub &amp; Hugging Face (Apache-2.0)</div>
+          <div class="box-sub">MuyleangIng/Khmer-Game-AI-Suite · muyleanging/Agna · Mukha · Smriti · Yantra</div>
+        </div>
+      </div>
+
+      <div class="box dashed">
+        <div class="box-title">Complete Open Khmer Game AI Stack</div>
+        <div class="box-sub">
+          Sota (Ears) · Agna (Reflex) · Yantra (Magic) · Smriti (Memory)<br/>
+          Citta (Brain) · Katha (Voice) · Mukha (Face) — all open on Hugging Face
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="footer">
+    <div class="legend-items">
+      <span class="legend-item"><i class="swatch" style="background:#bfdbfe;border-color:#60a5fa;"></i>ONNX Models</span>
+      <span class="legend-item"><i class="swatch" style="background:#ddd6fe;border-color:#a78bfa;"></i>Game Loop</span>
+      <span class="legend-item"><i class="swatch" style="background:#bbf7d0;border-color:#4ade80;"></i>Engines &amp; Output</span>
+      <span style="font-style:italic;color:#64748b;">100% offline · 1.18 MB total · Apache-2.0 open-source reference for Khmer indie games</span>
+    </div>
+    <div class="sig">Khmer Game AI · Ing Muyleang</div>
+  </div>
+</body>
+</html>

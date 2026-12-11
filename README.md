@@ -2,6 +2,9 @@
 
 ![Figure 1. Khmer-Game-AI-Suite: Four <1ms ONNX models for offline Khmer indie games](assets/khmer-game-ai-suite.png)
 
+- **Live 5-Model Interactive Space (Hugging Face):** https://huggingface.co/spaces/muyleanging/Khmer-Game-AI-Suite
+- **NPC Brain (`Citta-NPC-Khmer`):** https://github.com/MuyleangIng/Citta-NPC-Khmer
+
 4 ultra-lightweight, on-device **ONNX** models (**1.18 MB total**, **< 0.05 ms each** on CPU) built for indie Khmer games — plugging directly alongside [`muyleanging/Citta-NPC-Khmer`](https://huggingface.co/muyleanging/Citta-NPC-Khmer), [`muyleanging/Sota-ASR-Khmer-26M-ONNX`](https://huggingface.co/muyleanging/Sota-ASR-Khmer-26M-ONNX), and [`muyleanging/Katha-Lite-TTS-Khmer`](https://huggingface.co/muyleanging/Katha-Lite-TTS-Khmer).
 
 ## Models & Verified ONNX Runtime Benchmarks

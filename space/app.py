@@ -317,7 +317,8 @@ class FiveModelSuite:
                     {"role": "user", "content": text},
                 ],
                 max_tokens=160,
-                temperature=0.2,
+                temperature=0.0,
+                repeat_penalty=1.05,
             )
             ms = int((time.perf_counter() - t0) * 1000)
         raw = out["choices"][0]["message"]["content"].strip()
